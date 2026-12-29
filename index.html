@@ -651,6 +651,15 @@ const OPS = [
     ]},
 ];
 
+/* 겨울캠프 — 겨울캠프 · GALA 준비와 운영에 쓰는 페이지. 새 페이지가 생기면 이 목록에 더합니다 */
+const CAMP = [
+  { sub:'GALA', title:'GALA 모바일 초청장', desc:'GALA 공연·전시 초청장입니다. 문구와 배치는 초청장 편집에서 고칩니다.',
+    links:[
+      { name:'모바일 초청장', url:'https://kartsproject.com/invitation/', tag:'open', label:'초청 대상용' },
+      { name:'초청장 편집', url:'https://kartsproject.com/invitation/admin.html', tag:'admin', label:'홈페이지 관리자 코드' },
+    ]},
+];
+
 /* 관련 계정 — 허브 암호로 암호화된 값입니다. 바꾸려면 Claude에게 요청하세요(직접 고칠 수 없음). */
 const VAULT = {"v":1,"it":310000,"s":"zm6l5Q5yDh5N0OMDdnPIgg==","i":"OVlepkVbuoh+vinE","d":"vlIvBVFcudHZJL8Txzru0TLqWo1StKdFUk+c6AVtIeJTj48uq9Yh0AXAh1S7KbmkGgxvc33kS1f1gnbixeKsBS0zwm1qIE9RZmvuO8HUUK2qsozQcce6OHCmxZSlnTUHGax1QE2BqFHIhY7F1UVbFwbxAWIhv18jSlyZShFCxWW8WZbPwNOzDV2mRg6kbedZamBgxtE3zEK8rLWUg7iKyLbolsySvFl+5m+TxascHCDpVouzmRnJgL2uz2eLlfhf0Loi5fEiGbcssQ0rsLYtrePoKy0JAAIXhuPQjyTxXwY2vmET+RvkxYMI8kkhzbBOeDB+NXmMihNbyy1cRSW0CLPdNrreBGkWAI9Q3NmhbQ3w6XhJvLd5OlzYKa8BQ9FxoGya+RZgngAnka2fXc++STtw4cXlkOYX5xE5t1STKFaqM8BW2Qx+EPOuaXzbwopFY3MOCD9zI1QjZUkT2zS7izWyh1DQP8emZ0fWgG/wOIrHG9zJzJqFca98iT4M5TbgTIfKnjeqOXK4N3uXIW/QnLueVVDfcrK3dceQ5yHXoMnpQEFgdbW5AEKvgV4C4ASf4Q7tqdA7VQ9kcVNVV4kGvkDR9tZYtoMpJ29MywD6+r87z8dE01Og6OeaLj3G6TMIglOdXLMk+STEiuUQL6NwXxyakwZ3NiOIDmmRFRP4Ik9rlDehUA/wjplUWL+smEd7SNefuHKmt3Q4KXEcXHXo1wcGuZ16irxayRUCBZcVoUzG8zL2UxrzVcdA5AKiScQDw7JhWsJAv0eXG/PnHZ/sSwpv2YVpNaYVAfJewtAv8SLbgvCKuUNEsuYzCgL+kbN/8C4mUgBS0kCnKNi/38TgSC0HsLAWA7o++5Pe+oLTlWW4Na0AT8RaYB+JBp7QBuHoyJMuK00hKeLxmeQI/Alv+QZZO3Wak/LhNh93cE1p8GEIoH+63b/3yEYyFFnjZ4KTaZlSQ4/Y76PbEY7tbzN/+daVsCY1JqUeIEB+LK+he1c3o/Rj7c3AyY0J1KHJTQFxYZpz6p+QxzyHVpsLFszW0SLG4RbtrUbULPGuC4Q6SsDPjrG6DgNOmbXtqXsZmB43iGiIYtTfxGwaoinhjB63wlY2jHbRl5TbChkcDRLQqa0wkLxYODuSTwfKfspj8pNd+YYRt2SRz+bCAlRyXnnCXNUs67AfJ4BTtZVGvtSVGgKbyRdJR9ih0HYI9lmsGrEaQhtOef/Q0r6/JrjPEX0e6bvz8b3pICUsGRDlUwrm/l19MZq/DWQquirRw/6cow3kLv89IpXMbRaRboGGL5jwkrNjqiEoF/23ru7/ajE7WkVzmT4HR5RfxjC25Gmo"};
 
@@ -800,7 +809,13 @@ const pOps = `
       `<h3>${esc(o.title)}</h3><p>${esc(o.desc)}</p>`, o.links, FNAME[o.f] + ' ' + o.title, o.f)).join('')}</div>
   </div>`;
 
-/* 5. 관련 계정 (잠금) */
+/* 5. 겨울캠프 */
+const pCamp = `
+  <div class="p-head"><div><h2>겨울캠프</h2><p>겨울캠프와 GALA 공연·전시에 쓰는 페이지입니다.</p>${legend}</div></div>
+  <div class="rows">${CAMP.map(s => rowBlock(
+    `<h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>`, s.links, '겨울캠프 ' + s.sub + ' ' + s.title)).join('')}</div>`;
+
+/* 6. 관련 계정 (잠금) */
 const pAcc = `
   <div class="p-head"><div><h2>관련 계정</h2><p>운영에 쓰는 공용 계정입니다. 허브 암호를 넣어야 보입니다.</p></div>
     <button class="b relock hide" type="button" id="relock">${svg(IC.lock,14,2.2)}다시 잠그기</button></div>
@@ -821,6 +836,7 @@ const pAcc = `
 const TABS = [
   { id:'sites',    name:'주요 사이트',   html:pSites },
   { id:'ops',      name:'심화멘토링',    html:pOps },
+  { id:'camp',     name:'겨울캠프',      html:pCamp },
   { id:'workshop', name:'워크숍 자료',   html:pWorkshop },
   { id:'meetings', name:'평가회의 자료', html:pMeet },
   { id:'accounts', name:'관련 계정',     html:pAcc, locked:true },
